@@ -1,0 +1,142 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+.topbar {
+    width: 100%;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    border: 1px solid #333434;
+    background: linear-gradient(to right, #8e8d8c, #ababa9);
+}
+
+.icon-btn {
+    background: rgb(202, 211, 248);
+    border: none;
+    border-radius: 10px;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.brand {
+    text-decoration: none;
+    font-weight: 700;
+    color: #111827;
+    font-size: 18px;
+}
+
+.spacer {
+    flex: 1;
+}
+
+.top-link {
+    text-decoration: none;
+    color: #111827;
+    padding: 6px 10px;
+    border-radius: 10px;
+}
+
+.active {
+    background: #f3f4f6;
+}
+
+.backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 9;
+}
+
+.drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 260px;
+    background: white;
+    border-right: 1px solid #e5e7eb;
+    transform: translateX(-100%);
+    transition: transform 180ms ease;
+    z-index: 10;
+}
+
+.drawer.open {
+    transform: translateX(0);
+}
+
+.drawer-head {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    border-bottom: 1px solid #e5e7eb;
+    font-weight: 600;
+}
+
+.drawer-links {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 8px;
+}
+
+.drawer-links a {
+    text-decoration: none;
+    color: #111827;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.drawer-links a:hover {
+    background: #f3f4f6;
+}
+
+.close-btn {
+    padding: 6px 12px;
+}
+
+/* Notification bell button */
+.bell-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 26px;
+    position: relative;
+    padding: 4px;
+    margin-right: 20px;
+}
+
+.bell-btn:hover::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: black;
+    color: white;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    z-index: 20;
+}
+
+.badge {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    background: red;
+    color: white;
+    font-size: 12px;
+    border-radius: 50%;
+    padding: 2px 6px;
+}
